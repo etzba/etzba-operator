@@ -39,9 +39,37 @@ spec:
           spec:
             description: spec defines the desired state of Cronjob
             properties:
+              jobName:
+                type: string
+              schedule:
+                type: string
+              testConfig:
+                properties:
+                  cliArguments:
+                    properties:
+                      duration:
+                        description: |-
+                          A Duration represents the elapsed time between two instants
+                          as an int64 nanosecond count. The representation limits the
+                          largest representable duration to approximately 290 years.
+                        format: int64
+                        type: integer
+                      rps:
+                        type: integer
+                      workers:
+                        type: integer
+                    type: object
+                  executionFile:
+                    type: string
+                  generalConfig:
+                    type: string
+                  subCommand:
+                    type: string
+                type: object
               uuid:
                 type: string
             required:
+            - schedule
             - uuid
             type: object
           status:

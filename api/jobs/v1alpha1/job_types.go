@@ -17,6 +17,8 @@ limitations under the License.
 package v1alpha1
 
 import (
+	"time"
+
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 )
@@ -32,7 +34,22 @@ type JobSpec struct {
 	// More info: https://book.kubebuilder.io/reference/markers/crd-validation.html
 
 	// +required
-	Uuid *string `json:"uuid"`
+	Uuid       *string         `json:"uuid"`
+	JobName    *string         `json:"jobName,omitempty"`
+	TestConfig TestConfigSpecs `json:"testConfig,omitempty"`
+}
+
+type TestConfigSpecs struct {
+	SubCommand    *string      `json:"subCommand,omitempty"`
+	GeneralConfig *string      `json:"generalConfig,omitempty"`
+	ExecutionFile *string      `json:"executionFile,omitempty"`
+	CliArguments  CliArguments `json:"cliArguments,omitempty"`
+}
+
+type CliArguments struct {
+	Duration time.Duration `json:"duration,omitempty"`
+	Rps      int           `json:"rps,omitempty"`
+	Workers  int           `json:"workers,omitempty"`
 }
 
 // JobStatus defines the observed state of Job.
