@@ -41,22 +41,38 @@ spec:
             properties:
               jobName:
                 type: string
+              replicas:
+                type: integer
               schedule:
                 type: string
+              startAfter:
+                description: |-
+                  A Duration represents the elapsed time between two instants
+                  as an int64 nanosecond count. The representation limits the
+                  largest representable duration to approximately 290 years.
+                format: int64
+                type: integer
               testConfig:
                 properties:
                   cliArguments:
                     properties:
                       duration:
-                        description: |-
-                          A Duration represents the elapsed time between two instants
-                          as an int64 nanosecond count. The representation limits the
-                          largest representable duration to approximately 290 years.
+                        description: Duration is the load test duration (given like
+                          3s or 3m or 1h3m)
                         format: int64
                         type: integer
+                      output:
+                        description: OutputFile is the file path to export results
+                        type: string
                       rps:
+                        description: Rps are requests per second during the load test
                         type: integer
+                      vebose:
+                        description: Verbose shows worker executions in terminal
+                        type: boolean
                       workers:
+                        description: Workers are the amount of go routines running
+                          the load test which is similar to vitual users
                         type: integer
                     type: object
                   executionFile:
