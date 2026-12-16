@@ -45,7 +45,7 @@ var _ = Describe("Job Controller", func() {
 			Namespace: resourceNamespace,
 		}
 		job := &jobsv1alpha1.Job{}
-		uid := uuid.NewString()
+		uid := uuid.New().String()
 		job.Spec.Uuid = &uid
 		BeforeEach(func() {
 			By("creating the custom resource for the Kind Job")
@@ -56,7 +56,9 @@ var _ = Describe("Job Controller", func() {
 						Name:      resourceName,
 						Namespace: resourceNamespace,
 					},
-					// TODO(user): Specify other spec details if needed.
+					Spec: jobsv1alpha1.JobSpec{
+						Uuid: &uid,
+					},
 				}
 				Expect(k8sClient.Create(ctx, resource)).To(Succeed())
 			}
@@ -65,7 +67,7 @@ var _ = Describe("Job Controller", func() {
 		AfterEach(func() {
 			// TODO(user): Cleanup logic after each test, like removing the resource instance.
 			resource := &jobsv1alpha1.Job{}
-			uid := uuid.NewString()
+			uid := uuid.New().String()
 			resource.Spec.Uuid = &uid
 			err := k8sClient.Get(ctx, typeNamespacedName, resource)
 			Expect(err).NotTo(HaveOccurred())
