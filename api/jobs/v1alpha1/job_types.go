@@ -44,7 +44,7 @@ type JobSpec struct {
 	// Replicas can define how many replicas will run at the same time
 	Replicas *int `json:"replicas,omitempty"`
 	// TestConfig if provided, will set etz cli commands or yaml files to execute in the namespace.
-	TestConfig etzba.TestConfigSpecs `json:"testConfig,omitempty"`
+	TestConfig *etzba.TestConfigSpecs `json:"testConfig,omitempty"`
 }
 
 // JobStatus defines the observed state of Job.
