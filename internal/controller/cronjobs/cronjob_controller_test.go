@@ -19,6 +19,7 @@ package cronjobs
 import (
 	"context"
 
+	"github.com/google/uuid"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"k8s.io/apimachinery/pkg/api/errors"
@@ -44,7 +45,8 @@ var _ = Describe("Cronjob Controller", func() {
 			Namespace: resourceNamespace,
 		}
 		cronjob := &cronjobsv1alpha1.Cronjob{}
-
+		uid := uuid.NewString()
+		cronjob.Spec.Uuid = &uid
 		BeforeEach(func() {
 			By("creating the custom resource for the Kind Cronjob")
 			err := k8sClient.Get(ctx, typeNamespacedName, cronjob)
@@ -63,6 +65,8 @@ var _ = Describe("Cronjob Controller", func() {
 		AfterEach(func() {
 			// TODO(user): Cleanup logic after each test, like removing the resource instance.
 			resource := &cronjobsv1alpha1.Cronjob{}
+			uid := uuid.NewString()
+			resource.Spec.Uuid = &uid
 			err := k8sClient.Get(ctx, typeNamespacedName, resource)
 			Expect(err).NotTo(HaveOccurred())
 

@@ -19,6 +19,7 @@ package jobs
 import (
 	"context"
 
+	"github.com/google/uuid"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"k8s.io/apimachinery/pkg/api/errors"
@@ -44,7 +45,8 @@ var _ = Describe("Job Controller", func() {
 			Namespace: resourceNamespace,
 		}
 		job := &jobsv1alpha1.Job{}
-
+		uid := uuid.NewString()
+		job.Spec.Uuid = &uid
 		BeforeEach(func() {
 			By("creating the custom resource for the Kind Job")
 			err := k8sClient.Get(ctx, typeNamespacedName, job)
@@ -63,6 +65,8 @@ var _ = Describe("Job Controller", func() {
 		AfterEach(func() {
 			// TODO(user): Cleanup logic after each test, like removing the resource instance.
 			resource := &jobsv1alpha1.Job{}
+			uid := uuid.NewString()
+			resource.Spec.Uuid = &uid
 			err := k8sClient.Get(ctx, typeNamespacedName, resource)
 			Expect(err).NotTo(HaveOccurred())
 
