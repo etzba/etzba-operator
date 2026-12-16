@@ -55,18 +55,44 @@ spec:
               testConfig:
                 properties:
                   cliArguments:
+                    description: |-
+                      CliArguments are etz cli arguments that can be set via command line interface. To read more about options and how to use it
+                      go to https://etzba.com
                     properties:
+                      checks:
+                        description: Checks added a string to command line and should
+                          be in a specific syntax. Please read more in https://etzba.com
+                          how to add checks from terminal
+                        type: string
                       duration:
                         description: Duration is the load test duration (given like
                           3s or 3m or 1h3m)
                         format: int64
                         type: integer
+                      file:
+                        description: File is a file located in the file system to
+                          upload to web service or a .sql file with a query inside
+                          to execute inside a database
+                        type: string
+                      method:
+                        description: Method is a http method
+                        type: string
                       output:
                         description: OutputFile is the file path to export results
+                        type: string
+                      payload:
+                        description: Payload is a raw json string to add to a http
+                          request
+                        type: string
+                      query:
+                        description: Query is a raw sql query
                         type: string
                       rps:
                         description: Rps are requests per second during the load test
                         type: integer
+                      url:
+                        description: Url is an http service URL
+                        type: string
                       vebose:
                         description: Verbose shows worker executions in terminal
                         type: boolean

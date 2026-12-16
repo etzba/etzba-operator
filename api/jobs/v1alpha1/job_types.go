@@ -35,10 +35,15 @@ type JobSpec struct {
 	// More info: https://book.kubebuilder.io/reference/markers/crd-validation.html
 
 	// +required
-	Uuid       *string               `json:"uuid"`
-	JobName    *string               `json:"jobName,omitempty"`
-	StartAfter *time.Duration        `json:"startAfter,omitempty"`
-	Replicas   *int                  `json:"replicas,omitempty"`
+	// Uuid is a string that changes every execution to initiate job in kubernetes namespace.
+	Uuid *string `json:"uuid"`
+	// JobName if added, a job in the namespace that is already created will be used. If not provided, other test configuration should be added
+	JobName *string `json:"jobName,omitempty"`
+	// StartAfter will set a sleep duration before starting the job in the namespace
+	StartAfter *time.Duration `json:"startAfter,omitempty"`
+	// Replicas can define how many replicas will run at the same time
+	Replicas *int `json:"replicas,omitempty"`
+	// TestConfig if provided, will set etz cli commands or yaml files to execute in the namespace.
 	TestConfig etzba.TestConfigSpecs `json:"testConfig,omitempty"`
 }
 
