@@ -19,7 +19,7 @@ package v1alpha1
 import (
 	"time"
 
-	"github.com/etzba/etzba-operator/internal/etzba"
+	"github.com/etzba/etzba-operator/api/jobs/v1alpha1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 )
@@ -35,19 +35,19 @@ type CronjobSpec struct {
 	// More info: https://book.kubebuilder.io/reference/markers/crd-validation.html
 
 	// +required
-	Uuid       *string         `json:"uuid"`
-	Schedule   *string         `json:"schedule"`
-	JobName    *string         `json:"jobName,omitempty"`
-	StartAfter *time.Duration  `json:"startAfter,omitempty"`
-	Replicas   *int            `json:"replicas,omitempty"`
-	TestConfig TestConfigSpecs `json:"testConfig,omitempty"`
+	Uuid       *string          `json:"uuid"`
+	Schedule   *string          `json:"schedule"`
+	JobName    *string          `json:"jobName,omitempty"`
+	StartAfter *time.Duration   `json:"startAfter,omitempty"`
+	Replicas   *int             `json:"replicas,omitempty"`
+	TestConfig *TestConfigSpecs `json:"testConfig,omitempty"`
 }
 
 type TestConfigSpecs struct {
-	SubCommand    *string            `json:"subCommand,omitempty"`
-	GeneralConfig *string            `json:"generalConfig,omitempty"`
-	ExecutionFile *string            `json:"executionFile,omitempty"`
-	CliArguments  etzba.CliArguments `json:"cliArguments,omitempty"`
+	SubCommand    *string                `json:"subCommand,omitempty"`
+	GeneralConfig *string                `json:"generalConfig,omitempty"`
+	ExecutionFile *string                `json:"executionFile,omitempty"`
+	CliArguments  *v1alpha1.CliArguments `json:"cliArguments,omitempty"`
 }
 
 // CronjobStatus defines the observed state of Cronjob.
