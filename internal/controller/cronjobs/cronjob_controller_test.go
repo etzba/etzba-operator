@@ -46,7 +46,9 @@ var _ = Describe("Cronjob Controller", func() {
 		}
 		cronjob := &cronjobsv1alpha1.Cronjob{}
 		uid := uuid.New().String()
+		schedule := "* 2 * * *"
 		cronjob.Spec.Uuid = &uid
+		cronjob.Spec.Schedule = &schedule
 		BeforeEach(func() {
 			By("creating the custom resource for the Kind Cronjob")
 			err := k8sClient.Get(ctx, typeNamespacedName, cronjob)
@@ -57,7 +59,8 @@ var _ = Describe("Cronjob Controller", func() {
 						Namespace: resourceNamespace,
 					},
 					Spec: cronjobsv1alpha1.CronjobSpec{
-						Uuid: &uid,
+						Uuid:     &uid,
+						Schedule: &schedule,
 					},
 				}
 				Expect(k8sClient.Create(ctx, resource)).To(Succeed())
@@ -68,7 +71,9 @@ var _ = Describe("Cronjob Controller", func() {
 			// TODO(user): Cleanup logic after each test, like removing the resource instance.
 			resource := &cronjobsv1alpha1.Cronjob{}
 			uid := uuid.New().String()
+			schedule := "* 2 * * *"
 			resource.Spec.Uuid = &uid
+			resource.Spec.Schedule = &schedule
 			err := k8sClient.Get(ctx, typeNamespacedName, resource)
 			Expect(err).NotTo(HaveOccurred())
 
